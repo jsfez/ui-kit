@@ -10,6 +10,9 @@ module.exports = {
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
     executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
     headless: 'new',
+    // Matches the width the Percy baseline was captured at (`.percy.yml`
+    // snapshot.widths). Puppeteer would otherwise default to 800.
+    defaultViewport: { width: 1024, height: 768 },
   },
   server: {
     command: 'pnpm visual-testing-app:preview',
