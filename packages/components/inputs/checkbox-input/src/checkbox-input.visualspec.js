@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('CheckboxInput', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('CheckboxInput', () => {
 
   it('CheckboxInput', async () => {
     await page.waitForSelector('text/when default');
-    await percySnapshot(page, 'Checkbox');
+    await argosScreenshot(page, 'Checkbox');
   });
 });

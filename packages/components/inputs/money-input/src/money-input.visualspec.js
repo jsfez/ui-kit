@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('MoneyInput', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('MoneyInput', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/minimal');
-    await percySnapshot(page, 'MoneyInput');
+    await argosScreenshot(page, 'MoneyInput');
   });
 });

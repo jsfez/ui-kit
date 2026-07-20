@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Avatar', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Avatar', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/when gravatar hash is known');
-    await percySnapshot(page, 'Avatar');
+    await argosScreenshot(page, 'Avatar');
   });
 });

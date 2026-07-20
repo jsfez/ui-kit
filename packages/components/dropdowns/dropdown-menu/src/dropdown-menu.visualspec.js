@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('DropdownMenu', () => {
@@ -17,6 +17,6 @@ describe('DropdownMenu', () => {
     await triggetButton.click();
     await queries.findByText(doc, 'Some headline');
 
-    await percySnapshot(page, 'DropdownMenu');
+    await argosScreenshot(page, 'DropdownMenu');
   });
 });

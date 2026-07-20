@@ -1,18 +1,17 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('DateInput', () => {
   it('Default', async () => {
     await page.goto(`${globalThis.HOST}/date-input`);
     await page.waitForSelector('text/minimal');
-    await percySnapshot(page, 'DateInput');
+    await argosScreenshot(page, 'DateInput');
   });
   it('Open', async () => {
     await page.goto(`${globalThis.HOST}/date-input-open`);
     await page.click('#date-input');
     await page.waitForSelector('text/November');
-    // TODO: uncomment when issue with Percy is resolved
-    // await percySnapshot(page, 'DateInput - open');
+    await argosScreenshot(page, 'DateInput - open');
 
     const doc = await getDocument(page);
     const input = await queries.findByTestId(doc, 'date-input');

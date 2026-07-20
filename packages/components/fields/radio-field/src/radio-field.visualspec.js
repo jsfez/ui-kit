@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('RadioField', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('RadioField', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Welcome Text');
-    await percySnapshot(page, 'RadioField');
+    await argosScreenshot(page, 'RadioField');
   });
 });

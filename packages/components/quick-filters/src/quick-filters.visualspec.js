@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('QuickFilters', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('QuickFilters', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Renders an active + inactive item');
-    await percySnapshot(page, 'QuickFilters');
+    await argosScreenshot(page, 'QuickFilters');
   });
 });

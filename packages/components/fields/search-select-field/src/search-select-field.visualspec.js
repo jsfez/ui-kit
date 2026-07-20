@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('SearchSelectField', () => {
@@ -7,7 +7,7 @@ describe('SearchSelectField', () => {
     const doc = await getDocument(page);
     const selects = await queries.findAllByLabelText(doc, 'State');
     await expect(selects).toBeTruthy();
-    await percySnapshot(page, 'SearchSelectField');
+    await argosScreenshot(page, 'SearchSelectField');
   });
 
   it('Open', async () => {
@@ -16,7 +16,6 @@ describe('SearchSelectField', () => {
     const selects = await queries.findAllByLabelText(doc, 'State');
     const select = selects[0];
     await select.click();
-    // TODO: uncomment when issue with Percy is resolved
-    // await percySnapshot(page, 'SearchSelectField - open');
+    await argosScreenshot(page, 'SearchSelectField - open');
   });
 });

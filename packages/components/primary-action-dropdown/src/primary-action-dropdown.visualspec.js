@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('PrimaryActionDropdown', () => {
@@ -7,7 +7,7 @@ describe('PrimaryActionDropdown', () => {
     const doc = await getDocument(page);
     const dropdowns = await queries.findAllByLabelText(doc, 'Open Dropdown');
     await expect(dropdowns).toBeTruthy();
-    await percySnapshot(page, 'PrimaryActionDropdown');
+    await argosScreenshot(page, 'PrimaryActionDropdown');
   });
 
   it('When open', async () => {
@@ -15,7 +15,6 @@ describe('PrimaryActionDropdown', () => {
     const doc = await getDocument(page);
     const dropdowns = await queries.findAllByLabelText(doc, 'Open Dropdown');
     await dropdowns[0].click();
-    // TODO: uncomment when issue with Percy is resolved
-    // await percySnapshot(page, 'PrimaryActionDropdown - Open');
+    await argosScreenshot(page, 'PrimaryActionDropdown - Open');
   });
 });

@@ -1,4 +1,4 @@
-// import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import puppeteer from 'puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 let browser;
@@ -14,6 +14,9 @@ beforeEach(async () => {
     // restrict unprivileged user namespaces via AppArmor, so the sandbox can't
     // start otherwise. Matches jest-puppeteer.config.js used by other specs.
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    // Same capture width as jest-puppeteer.config.js, so this spec's snapshots
+    // stay comparable with the rest of the suite.
+    defaultViewport: { width: 1024, height: 768 },
     slowMo: 10, // Launching the browser in slow motion is necessary due to race conditions. Otherwise browser closes prematurely and tests fail.
   });
   page = await browser.newPage();
@@ -54,8 +57,7 @@ describe('RichTextInput', () => {
   it('Default', async () => {
     await page.goto(`${globalThis.HOST}/rich-text-input`);
     await page.waitForSelector('text/minimal');
-    // TODO: uncomment when issue with Percy is resolved
-    // await percySnapshot(page, 'RichTextInput');
+    await argosScreenshot(page, 'RichTextInput');
   });
 
   describe('Interactive', () => {
@@ -147,8 +149,7 @@ describe('RichTextInput', () => {
       await moreStylesButton.click();
 
       await queries.findByText(doc, 'Strikethrough');
-      // TODO: uncomment when issue with Percy is resolved
-      // await percySnapshot(page, 'RichTextInput - more styles menu open');
+      await argosScreenshot(page, 'RichTextInput - more styles menu open');
 
       let strikethroughButton = await queries.findByText(doc, 'Strikethrough');
       await strikethroughButton.click();
@@ -277,8 +278,7 @@ describe('RichTextInput', () => {
       await styleMenuButton.click();
 
       await queries.findByText(doc, 'Headline H1');
-      // TODO: uncomment when issue with Percy is resolved
-      // await percySnapshot(page, 'RichTextInput - style menu open');
+      await argosScreenshot(page, 'RichTextInput - style menu open');
 
       // then click on the H1 button
       const h1Button = await queries.findByText(doc, 'Headline H1');
