@@ -1,11 +1,11 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('AsyncCreatableSelectInput', () => {
   it('Default', async () => {
     await page.goto(`${globalThis.HOST}/async-creatable-select-input`);
     await page.waitForSelector('text/minimal');
-    await percySnapshot(page, 'AsyncCreatableSelectInput');
+    await argosScreenshot(page, 'AsyncCreatableSelectInput');
   });
 
   it('Open', async () => {
@@ -15,7 +15,9 @@ describe('AsyncCreatableSelectInput', () => {
     await select.click();
     // typing triggers async loadOptions
     await select.type('Two');
-    // TODO: uncomment when issue with Percy is resolved
-    // await percySnapshot(page, 'AsyncCreatableSelectInput - open after typing');
+    await argosScreenshot(
+      page,
+      'AsyncCreatableSelectInput - open after typing'
+    );
   });
 });

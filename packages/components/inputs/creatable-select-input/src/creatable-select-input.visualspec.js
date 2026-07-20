@@ -1,17 +1,16 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('CreatableSelectInput', () => {
   it('CreatableSelectInput', async () => {
     await page.goto(`${globalThis.HOST}/creatable-select-input`);
     await page.waitForSelector('text/minimal');
-    await percySnapshot(page, 'CreatableSelectInput');
+    await argosScreenshot(page, 'CreatableSelectInput');
   });
 
   it('Open', async () => {
     await page.goto(`${globalThis.HOST}/creatable-select-input-open`);
     await page.click('#creatable-select-input');
     await page.waitForSelector('text/One');
-    // TODO: uncomment when issue with Percy is resolved
-    // await percySnapshot(page, 'CreatableSelectInput - open');
+    await argosScreenshot(page, 'CreatableSelectInput - open');
   });
 });

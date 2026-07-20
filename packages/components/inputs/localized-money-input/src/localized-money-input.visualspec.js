@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('LocalizedMoneyInput', () => {
@@ -10,6 +10,6 @@ describe('LocalizedMoneyInput', () => {
     const doc = await getDocument(page);
     const cadInputs = await queries.findAllByLabelText(doc, 'CAD');
     expect(cadInputs).toBeTruthy();
-    await percySnapshot(page, 'LocalizedMoneyInput');
+    await argosScreenshot(page, 'LocalizedMoneyInput');
   });
 });

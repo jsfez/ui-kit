@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Tooltip', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Tooltip', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Closed');
-    await percySnapshot(page, 'Tooltip');
+    await argosScreenshot(page, 'Tooltip');
   });
 });

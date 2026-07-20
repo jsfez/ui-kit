@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Grid', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Grid', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/1');
-    await percySnapshot(page, 'Grid');
+    await argosScreenshot(page, 'Grid');
   });
 });

@@ -1,8 +1,10 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 // let's go wide, to fit more icons.
 const snapshot = (page, description) =>
-  percySnapshot(page, description, { widths: [1600] });
+  argosScreenshot(page, description, {
+    viewports: [{ width: 1600, height: 900 }],
+  });
 
 const colors = [
   'solid',
@@ -29,16 +31,16 @@ describe('Icons', () => {
   it('Inline SVG', async () => {
     await page.goto(`${globalThis.HOST}/icons/inline-svg`);
     await page.waitForSelector('text/Inline SVG');
-    await percySnapshot(page, `Icons - Inline SVG`);
+    await argosScreenshot(page, `Icons - Inline SVG`);
   });
   it('Leading Icon', async () => {
     await page.goto(`${globalThis.HOST}/icons/leading-icon`);
     await page.waitForSelector('text/Leading Icon');
-    await percySnapshot(page, `Icons - Leading Icon`);
+    await argosScreenshot(page, `Icons - Leading Icon`);
   });
   it('Custom Icon', async () => {
     await page.goto(`${globalThis.HOST}/icons/custom-icon`);
     await page.waitForSelector('text/Custom Icon');
-    await percySnapshot(page, 'Icons - Custom Icon');
+    await argosScreenshot(page, 'Icons - Custom Icon');
   });
 });

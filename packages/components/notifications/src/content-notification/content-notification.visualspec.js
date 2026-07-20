@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('ContentNotification', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('ContentNotification', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/when type is error');
-    await percySnapshot(page, 'ContentNotification');
+    await argosScreenshot(page, 'ContentNotification');
   });
 });

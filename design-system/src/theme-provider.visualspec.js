@@ -1,11 +1,11 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 // import { getDocument, queries } from 'pptr-testing-library';
 
 describe('ThemeProvider', () => {
   it('Default', async () => {
     await page.goto(`${globalThis.HOST}/theme-provider`);
     await page.waitForSelector('text/use global default theme');
-    await percySnapshot(page, 'ThemeProvider');
+    await argosScreenshot(page, 'ThemeProvider');
   });
 });
 // describe('Interactive', () => {
@@ -22,7 +22,7 @@ describe('ThemeProvider', () => {
 //     await globalThemeChangeButton.click();
 //     await page.waitForSelector('[data-theme="default"]');
 //     // TODO: uncomment when issue with Percy is resolved
-//     // await percySnapshot(page, 'ThemeProvider - after global theme change');
+//     // await argosScreenshot(page, 'ThemeProvider - after global theme change');
 
 //     // change local theme
 //     const localThemeChangeButton = await queries.findByText(
@@ -32,6 +32,6 @@ describe('ThemeProvider', () => {
 //     await localThemeChangeButton.click();
 //     await page.waitForSelector('[data-theme="default"]');
 //     // TODO: uncomment when issue with Percy is resolved
-//     // await percySnapshot(page, 'ThemeProvider - after local theme change');
+//     // await argosScreenshot(page, 'ThemeProvider - after local theme change');
 //   });
 // });

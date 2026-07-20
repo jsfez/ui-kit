@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Stamp', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Stamp', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/when critical');
-    await percySnapshot(page, 'Stamp');
+    await argosScreenshot(page, 'Stamp');
   });
 });

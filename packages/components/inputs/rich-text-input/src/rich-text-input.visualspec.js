@@ -1,4 +1,4 @@
-// import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import puppeteer from 'puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 let browser;
@@ -54,8 +54,7 @@ describe('RichTextInput', () => {
   it('Default', async () => {
     await page.goto(`${globalThis.HOST}/rich-text-input`);
     await page.waitForSelector('text/minimal');
-    // TODO: uncomment when issue with Percy is resolved
-    // await percySnapshot(page, 'RichTextInput');
+    await argosScreenshot(page, 'RichTextInput');
   });
 
   describe('Interactive', () => {
@@ -147,8 +146,7 @@ describe('RichTextInput', () => {
       await moreStylesButton.click();
 
       await queries.findByText(doc, 'Strikethrough');
-      // TODO: uncomment when issue with Percy is resolved
-      // await percySnapshot(page, 'RichTextInput - more styles menu open');
+      await argosScreenshot(page, 'RichTextInput - more styles menu open');
 
       let strikethroughButton = await queries.findByText(doc, 'Strikethrough');
       await strikethroughButton.click();
@@ -277,8 +275,7 @@ describe('RichTextInput', () => {
       await styleMenuButton.click();
 
       await queries.findByText(doc, 'Headline H1');
-      // TODO: uncomment when issue with Percy is resolved
-      // await percySnapshot(page, 'RichTextInput - style menu open');
+      await argosScreenshot(page, 'RichTextInput - style menu open');
 
       // then click on the H1 button
       const h1Button = await queries.findByText(doc, 'Headline H1');

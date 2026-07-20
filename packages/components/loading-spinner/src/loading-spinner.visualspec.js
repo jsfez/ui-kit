@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { setTimeout } from 'node:timers/promises';
 
 describe('LoadingSpinner', () => {
@@ -11,6 +11,6 @@ describe('LoadingSpinner', () => {
     await page.waitForSelector(
       'text/with scale "l", maxDelayDuration "1000" (default)'
     );
-    await percySnapshot(page, 'LoadingSpinner');
+    await argosScreenshot(page, 'LoadingSpinner');
   });
 });

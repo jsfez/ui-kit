@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('DateTimeField', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('DateTimeField', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Release Date');
-    await percySnapshot(page, 'DateTimeField');
+    await argosScreenshot(page, 'DateTimeField');
   });
 });

@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Radio', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Radio', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Apples');
-    await percySnapshot(page, 'Radio');
+    await argosScreenshot(page, 'Radio');
   });
 });
