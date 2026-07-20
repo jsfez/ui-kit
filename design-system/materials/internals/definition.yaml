@@ -375,7 +375,7 @@ decisionGroupsByTheme:
       prefix: border-radius
       decisions:
         border-radius-for-input:
-          choice: border-radius-4
+          choice: border-radius-20
 
     fontColors:
       label: Font Colors

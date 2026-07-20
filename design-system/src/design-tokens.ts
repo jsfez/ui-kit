@@ -213,7 +213,7 @@ export const themes = {
     borderColorForInputWhenHovered: 'hsl(232, 18%, 80%)',
     borderColorForInputWhenFocused: 'hsl(240, 100%, 67%)',
     borderColorForButtonAsSecondary: 'hsl(244, 100%, 84%)',
-    borderRadiusForInput: '4px',
+    borderRadiusForInput: '20px',
     fontColorForInput: '#1a1a1a',
     fontColorForInputWhenDisabled: 'hsl(232, 18%, 60%)',
     fontColorForInputWhenError: 'hsl(3, 60%, 46%)',
@@ -472,7 +472,7 @@ const designTokens = {
     'var(--border-color-for-input-when-focused, hsl(240, 100%, 67%))',
   borderColorForButtonAsSecondary:
     'var(--border-color-for-button-as-secondary, hsl(244, 100%, 84%))',
-  borderRadiusForInput: 'var(--border-radius-for-input, 4px)',
+  borderRadiusForInput: 'var(--border-radius-for-input, 20px)',
   fontColorForInput: 'var(--font-color-for-input, #1a1a1a)',
   fontColorForInputWhenDisabled:
     'var(--font-color-for-input-when-disabled, hsl(232, 18%, 60%))',

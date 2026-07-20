@@ -202,7 +202,7 @@
   "--border-color-for-input-when-hovered": "hsl(232, 18%, 80%)",
   "--border-color-for-input-when-focused": "hsl(240, 100%, 67%)",
   "--border-color-for-button-as-secondary": "hsl(244, 100%, 84%)",
-  "--border-radius-for-input": "4px",
+  "--border-radius-for-input": "20px",
   "--font-color-for-input": "#1a1a1a",
   "--font-color-for-input-when-disabled": "hsl(232, 18%, 60%)",
   "--font-color-for-input-when-error": "hsl(3, 60%, 46%)",
