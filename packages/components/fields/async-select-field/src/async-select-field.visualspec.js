@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('AsyncSelectField', () => {
@@ -7,7 +7,7 @@ describe('AsyncSelectField', () => {
     const doc = await getDocument(page);
     const selects = await queries.findAllByLabelText(doc, 'State');
     await expect(selects).toBeTruthy();
-    await percySnapshot(page, 'AsyncSelectField');
+    await argosScreenshot(page, 'AsyncSelectField');
   });
 
   describe('with defaultOptions', () => {
@@ -17,8 +17,10 @@ describe('AsyncSelectField', () => {
       const selects = await queries.findAllByLabelText(doc, 'State');
       const select = selects[0];
       await select.click();
-      // TODO: uncomment when issue with Percy is resolved
-      // await percySnapshot(page, 'AsyncSelectField - withDefaultOptions - open');
+      await argosScreenshot(
+        page,
+        'AsyncSelectField - withDefaultOptions - open'
+      );
     });
   });
 
@@ -31,18 +33,16 @@ describe('AsyncSelectField', () => {
       const selects = await queries.findAllByLabelText(doc, 'State');
       const select = selects[0];
       await select.click();
-      // TODO: uncomment when issue with Percy is resolved
-      /* await percySnapshot(
+      await argosScreenshot(
         page,
         'AsyncSelectField - withDefaultOptions disabled - open'
-      ); */
+      );
       // typing triggers async loadOptions
       await select.type('O');
-      // TODO: uncomment when issue with Percy is resolved
-      /* await percySnapshot(
+      await argosScreenshot(
         page,
         'AsyncSelectField - withDefaultOptions disabled - open - after typing'
-      ); */
+      );
     });
   });
 });

@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Constraints.Horizontal', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Constraints.Horizontal', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/when max is 1');
-    await percySnapshot(page, 'Constraints.Horizontal');
+    await argosScreenshot(page, 'Constraints.Horizontal');
   });
 });

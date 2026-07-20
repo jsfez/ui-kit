@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('ViewSwitcher', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('ViewSwitcher', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/View 1');
-    await percySnapshot(page, 'ViewSwitcher');
+    await argosScreenshot(page, 'ViewSwitcher');
   });
 });

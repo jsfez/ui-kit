@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('MoneyField', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('MoneyField', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Price');
-    await percySnapshot(page, 'MoneyField');
+    await argosScreenshot(page, 'MoneyField');
   });
 });

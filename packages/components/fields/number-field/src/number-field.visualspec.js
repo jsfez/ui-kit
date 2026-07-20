@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('NumberField', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('NumberField', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Age');
-    await percySnapshot(page, 'NumberField');
+    await argosScreenshot(page, 'NumberField');
   });
 });

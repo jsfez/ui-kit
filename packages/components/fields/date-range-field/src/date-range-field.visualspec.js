@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('DateRangeField', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('DateRangeField', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Discounted days');
-    await percySnapshot(page, 'DateRangeField');
+    await argosScreenshot(page, 'DateRangeField');
   });
 });
