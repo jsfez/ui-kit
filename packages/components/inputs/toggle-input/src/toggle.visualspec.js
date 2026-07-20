@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Toggle', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Toggle', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Default');
-    await percySnapshot(page, 'Toggle');
+    await argosScreenshot(page, 'Toggle');
   });
 });

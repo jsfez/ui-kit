@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('SearchTextInput', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('SearchTextInput', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/hello world how are you');
-    await percySnapshot(page, 'SearchTextInput');
+    await argosScreenshot(page, 'SearchTextInput');
   });
 });

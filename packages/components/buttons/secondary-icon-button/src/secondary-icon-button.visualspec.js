@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('SecondaryIconButton', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('SecondaryIconButton', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/A label text');
-    await percySnapshot(page, 'SecondaryIconButton');
+    await argosScreenshot(page, 'SecondaryIconButton');
   });
 });

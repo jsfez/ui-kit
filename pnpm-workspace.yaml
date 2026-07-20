@@ -14,7 +14,6 @@ packages:
 
 # Postinstall scripts pnpm is allowed to run (strict allow-list).
 onlyBuiltDependencies:
-  - '@percy/core'
   - '@swc/core'
   - core-js
   - core-js-pure
@@ -91,7 +90,7 @@ patchedDependencies:
 #   repo       — monorepo plumbing & release tooling (changesets, manypkg, husky, ...)
 #   rich-text  — slate + remark/unified/vfile (rich-text editor stack)
 #   storybook  — storybook dev environment (must move in lockstep)
-#   test       — jest, testing library, percy, puppeteer, jsdom
+#   test       — jest, testing library, puppeteer, jsdom
 #
 # Entries inside each named catalog are grouped by sub-cohort (separator
 # comments + blank lines) rather than alphabetized. Keep new entries in
@@ -349,7 +348,5 @@ catalogs:
     '@testing-library/react': ^16.2.0
 
     # Visual regression / Puppeteer
-    '@percy/cli': 1.31.13
-    '@percy/puppeteer': 2.0.2
     puppeteer: 22.15.0
     pptr-testing-library: 0.8.0

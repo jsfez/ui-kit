@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('Spacings', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('Spacings', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Inset');
-    await percySnapshot(page, 'Spacings');
+    await argosScreenshot(page, 'Spacings');
   });
 });

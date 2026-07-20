@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('MultilineTextField', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('MultilineTextField', () => {
 
   it('MultilineTextField', async () => {
     await page.waitForSelector('text/Welcome Text');
-    await percySnapshot(page, 'MultilineTextField');
+    await argosScreenshot(page, 'MultilineTextField');
   });
 });

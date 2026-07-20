@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 
 describe('FieldLabel', () => {
   beforeAll(async () => {
@@ -7,6 +7,6 @@ describe('FieldLabel', () => {
 
   it('Default', async () => {
     await page.waitForSelector('text/Hello');
-    await percySnapshot(page, 'FieldLabel');
+    await argosScreenshot(page, 'FieldLabel');
   });
 });

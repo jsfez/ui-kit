@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('SecondaryButton', () => {
@@ -10,6 +10,6 @@ describe('SecondaryButton', () => {
     const doc = await getDocument(page);
     const button = await queries.findAllByLabelText(doc, 'A label text');
     expect(button).toBeTruthy();
-    await percySnapshot(page, 'SecondaryButton');
+    await argosScreenshot(page, 'SecondaryButton');
   });
 });

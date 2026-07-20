@@ -1,4 +1,4 @@
-import percySnapshot from '@percy/puppeteer';
+import { argosScreenshot } from '@argos-ci/puppeteer';
 import { getDocument, queries } from 'pptr-testing-library';
 
 describe('AsyncCreatableSelectField', () => {
@@ -7,7 +7,7 @@ describe('AsyncCreatableSelectField', () => {
     const doc = await getDocument(page);
     const select = await queries.findAllByLabelText(doc, 'State');
     await expect(select).toBeTruthy();
-    await percySnapshot(page, 'AsyncCreatableSelectField');
+    await argosScreenshot(page, 'AsyncCreatableSelectField');
   });
   describe('with defaultOptions', () => {
     it('When open', async () => {
@@ -18,8 +18,7 @@ describe('AsyncCreatableSelectField', () => {
       const selects = await queries.findAllByLabelText(doc, 'State');
       const select = selects[0];
       await select.click();
-      // TODO: uncomment when issue with Percy is resolved
-      // await percySnapshot(page, 'AsyncCreatableSelectField - Open');
+      await argosScreenshot(page, 'AsyncCreatableSelectField - Open');
     });
   });
   describe('without defaultOptions', () => {
@@ -31,18 +30,16 @@ describe('AsyncCreatableSelectField', () => {
       const selects = await queries.findAllByLabelText(doc, 'State');
       const select = selects[0];
       await select.click();
-      // TODO: uncomment when issue with Percy is resolved
-      /* await percySnapshot(
+      await argosScreenshot(
         page,
         'AsyncCreatableSelectField - withDefaultOptions disabled - open'
-      ); */
+      );
       // typing triggers async loadOptions
       await select.type('Three');
-      // TODO: uncomment when issue with Percy is resolved
-      /* await percySnapshot(
+      await argosScreenshot(
         page,
         'AsyncCreatableSelectField - withDefaultOptions disabled - open - after typing'
-      ); */
+      );
     });
   });
 });
