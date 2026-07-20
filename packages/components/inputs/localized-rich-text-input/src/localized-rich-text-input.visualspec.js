@@ -14,6 +14,9 @@ beforeEach(async () => {
     // restrict unprivileged user namespaces via AppArmor, so the sandbox can't
     // start otherwise. Matches jest-puppeteer.config.js used by other specs.
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    // Same capture width as jest-puppeteer.config.js, so this spec's snapshots
+    // stay comparable with the rest of the suite.
+    defaultViewport: { width: 1024, height: 768 },
     slowMo: 10, // Launching the browser in slow motion is necessary due to race conditions. Otherwise browser closes prematurely and tests fail.
   });
   page = await browser.newPage();
